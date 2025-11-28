@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbot Intro</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial;
+            height: 100%;
+            width: 100%;
+        }
+
+        #startScreen, #hiScreen, #chatScreen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        #startScreen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        #hiScreen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            width: 60%;
+            max-width: 400px;
+            z-index: 2;
+            position: relative;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 18px;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 8px;
+            border: none;
+            background-color: #969aa2;
+            color: white;
+            width: 60%;
+            max-width: 400px;
+            z-index: 2;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        #chatScreen iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Start Screen -->
+    <div id="startScreen">
+        <h2>Hello!</h2>
+        <input id="username" type="text" placeholder="Enter your name">
+        <br>
+        <button onclick="start()">Start</button>
+    </div>
+
+    <!-- Hi Screen -->
+    <div id="hiScreen">
+        <h1 id="hiText"></h1>
+    </div>
+
+    <!-- Chat Screen -->
+    <div id="chatScreen">
+        <iframe src="https://www.chatbase.co/chatbot-iframe/YLSK1jrXhinrfrK8cLvgo"></iframe>
+    </div>
+
+    <script>
+        function start() {
+            let name = document.getElementById("username").value.trim();
+            if (name === "") {
+                alert("Please enter your name");
+                return;
+            }
+
+            // Hide start screen
+            document.getElementById("startScreen").style.display = "none";
+
+            // Show hi screen with greeting and heart emoji
+            document.getElementById("hiText").innerText = "Hi ❤️ " + name;
+            document.getElementById("hiScreen").style.display = "flex";
+
+            // After 3 seconds, show chat screen
+            setTimeout(() => {
+                document.getElementById("hiScreen").style.display = "none";
+                showChatScreen();
+            }, 3000);
+        }
+
+        function showChatScreen() {
+            document.getElementById("chatScreen").style.display = "block";
+            document.getElementById("username").disabled = false;
+        }
+
+        function logout() {
+            document.getElementById("chatScreen").style.display = "none";
+            document.getElementById("startScreen").style.display = "flex";
+            document.getElementById("username").value = '';
+            document.getElementById("username").disabled = false;
+        }
+
+        window.onload = function() {
+            document.getElementById("startScreen").style.display = "flex";
+        };
+    </script>
+
+</body>
+</html>
